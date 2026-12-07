@@ -5,7 +5,7 @@ const US = { hl: "en-US", gl: "US", ceid: "US:en" };
 export const EXCHANGES: Exchange[] = [
   {
     id: "nyse", short: "NYSE", name: "New York Stock Exchange", country: "United States",
-    googleCode: "NYSE", yahooSuffix: "",
+    googleCode: "NYSE", yahooSuffix: "", yahooExchange: "NYSE",
     indices: [
       { name: "S&P 500", google: ".INX:INDEXSP", yahoo: "^GSPC" },
       { name: "Dow Jones", google: ".DJI:INDEXDJX", yahoo: "^DJI" },
@@ -14,7 +14,7 @@ export const EXCHANGES: Exchange[] = [
   },
   {
     id: "nasdaq", short: "NASDAQ", name: "Nasdaq Stock Market", country: "United States",
-    googleCode: "NASDAQ", yahooSuffix: "",
+    googleCode: "NASDAQ", yahooSuffix: "", yahooExchange: "Nasdaq",
     indices: [
       { name: "Nasdaq Composite", google: ".IXIC:INDEXNASDAQ", yahoo: "^IXIC" },
       { name: "Nasdaq 100", google: "NDX:INDEXNASDAQ", yahoo: "^NDX" },
@@ -95,7 +95,7 @@ const LISTINGS: Record<string, Row[]> = {
     ["JPM", "JPMorgan Chase", "financials"], ["BAC", "Bank of America", "financials"], ["GS", "Goldman Sachs", "financials"],
     ["V", "Visa", "financials"], ["BRK.B", "Berkshire Hathaway", "financials"], ["XOM", "Exxon Mobil", "energy"],
     ["CVX", "Chevron", "energy"], ["JNJ", "Johnson & Johnson", "healthcare"], ["LLY", "Eli Lilly", "healthcare"],
-    ["PFE", "Pfizer", "healthcare"], ["UNH", "UnitedHealth", "healthcare"], ["WMT", "Walmart", "consumer"],
+    ["PFE", "Pfizer", "healthcare"], ["UNH", "UnitedHealth", "healthcare"],
     ["KO", "Coca-Cola", "consumer"], ["NKE", "Nike", "consumer"], ["MCD", "McDonald's", "consumer"],
     ["HD", "Home Depot", "consumer"], ["DIS", "Walt Disney", "telecom"], ["VZ", "Verizon", "telecom"],
     ["BA", "Boeing", "industrials"], ["CAT", "Caterpillar", "industrials"], ["GE", "GE Aerospace", "industrials"],
@@ -106,7 +106,7 @@ const LISTINGS: Record<string, Row[]> = {
     ["NVDA", "Nvidia", "tech"], ["AAPL", "Apple", "tech"], ["MSFT", "Microsoft", "tech"], ["GOOGL", "Alphabet", "tech"],
     ["META", "Meta Platforms", "tech"], ["AVGO", "Broadcom", "tech"], ["AMD", "AMD", "tech"], ["INTC", "Intel", "tech"],
     ["ADBE", "Adobe", "tech"], ["CSCO", "Cisco", "tech"], ["QCOM", "Qualcomm", "tech"], ["PLTR", "Palantir", "tech"],
-    ["AMZN", "Amazon", "consumer"], ["TSLA", "Tesla", "consumer"], ["COST", "Costco", "consumer"],
+    ["AMZN", "Amazon", "consumer"], ["TSLA", "Tesla", "consumer"], ["COST", "Costco", "consumer"], ["WMT", "Walmart", "consumer"],
     ["SBUX", "Starbucks", "consumer"], ["PEP", "PepsiCo", "consumer"], ["NFLX", "Netflix", "telecom"],
     ["CMCSA", "Comcast", "telecom"], ["TMUS", "T-Mobile US", "telecom"], ["AMGN", "Amgen", "healthcare"],
     ["GILD", "Gilead Sciences", "healthcare"], ["MRNA", "Moderna", "healthcare"], ["PYPL", "PayPal", "financials"],
@@ -189,5 +189,6 @@ export function stockQuoteSymbols(stock: Stock, exchange: Exchange) {
   return {
     google: `${stock.symbol}:${exchange.googleCode}`,
     yahoo: stock.symbol.replace(/\./g, "-") + exchange.yahooSuffix,
+    yahooExchange: exchange.yahooExchange,
   };
 }

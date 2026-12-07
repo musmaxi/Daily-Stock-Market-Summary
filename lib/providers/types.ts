@@ -15,6 +15,7 @@ export interface QuoteRequest {
   key: string;
   google: string;
   yahoo: string;
+  yahooExchange?: string; // when set, Yahoo's exchange name must start with this
   name?: string;
 }
 

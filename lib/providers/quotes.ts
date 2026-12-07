@@ -15,6 +15,10 @@ export const yahooQuoteProvider: QuoteProvider = {
     const meta = (await res.json())?.chart?.result?.[0]?.meta;
     const price = meta?.regularMarketPrice;
     const prev = meta?.chartPreviousClose ?? meta?.previousClose;
+    // US symbols carry no suffix, so Yahoo returns the same listing whichever US exchange was asked for.
+    if (req.yahooExchange && !String(meta?.fullExchangeName ?? "").toLowerCase().startsWith(req.yahooExchange.toLowerCase())) {
+      return null;
+    }
     if (typeof price !== "number" || typeof prev !== "number" || !prev) return null;
     return {
       key: req.key,
