@@ -5,7 +5,7 @@ const US = { hl: "en-US", gl: "US", ceid: "US:en" };
 export const EXCHANGES: Exchange[] = [
   {
     id: "nyse", short: "NYSE", name: "New York Stock Exchange", country: "United States",
-    googleCode: "NYSE", yahooSuffix: "",
+    googleCode: "NYSE", yahooSuffix: "", yahooExchange: "NYSE",
     indices: [
       { name: "S&P 500", google: ".INX:INDEXSP", yahoo: "^GSPC" },
       { name: "Dow Jones", google: ".DJI:INDEXDJX", yahoo: "^DJI" },
@@ -14,7 +14,7 @@ export const EXCHANGES: Exchange[] = [
   },
   {
     id: "nasdaq", short: "NASDAQ", name: "Nasdaq Stock Market", country: "United States",
-    googleCode: "NASDAQ", yahooSuffix: "",
+    googleCode: "NASDAQ", yahooSuffix: "", yahooExchange: "Nasdaq",
     indices: [
       { name: "Nasdaq Composite", google: ".IXIC:INDEXNASDAQ", yahoo: "^IXIC" },
       { name: "Nasdaq 100", google: "NDX:INDEXNASDAQ", yahoo: "^NDX" },
@@ -189,5 +189,6 @@ export function stockQuoteSymbols(stock: Stock, exchange: Exchange) {
   return {
     google: `${stock.symbol}:${exchange.googleCode}`,
     yahoo: stock.symbol.replace(/\./g, "-") + exchange.yahooSuffix,
+    yahooExchange: exchange.yahooExchange,
   };
 }

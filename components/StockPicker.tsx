@@ -36,7 +36,8 @@ export function StockPicker({
         (e) =>
           exchangeIds.includes(e.id) &&
           !selectedKeys.includes(`${e.id}:${symbol}`) &&
-          !STOCKS.some((s) => s.exchange === e.id && s.symbol === symbol),
+          // A ticker already listed on an exchange in the same country cannot be a different company here.
+          !STOCKS.some((s) => s.symbol === symbol && exchangeById(s.exchange)?.country === e.country),
       )
     : [];
 

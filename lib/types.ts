@@ -11,6 +11,7 @@ export interface Exchange {
   country: string;
   googleCode: string; // exchange code used in Google Finance stock symbols
   yahooSuffix: string; // suffix used in Yahoo Finance stock symbols
+  yahooExchange?: string; // prefix of Yahoo's exchange name, for exchanges that share a suffix
   indices: IndexRef[];
   marketTerms: string[]; // phrases that identify this market in news
   locale: { hl: string; gl: string; ceid: string };
